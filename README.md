@@ -1,15 +1,31 @@
 # NovaCopilot Google ADK starter
 
-An EU AI Act, GDPR and DORA compliance agent built with [Google ADK](https://google.github.io/adk-docs/) on NovaCopilot's open MCP server.
+Deterministic EU regulatory consequences for Google ADK agents: obligations, sanctions and actions for AI Act, GDPR, DORA and SaaS or checkout launches, each with sources and a SHA-256 receipt. The evidence is never generated; when the register has a gap, the answer says so.
 
-NovaCopilot returns deterministic, source-bound EU law as JSON: every answer carries an NC-ID, the official EUR-Lex link and a SHA-256 receipt. The evidence is never generated; when the register has a gap, the answer says so.
+## Start here
+
+| You want to | Go to |
+| --- | --- |
+| Check if you are ready to turn on Stripe Live Mode | https://legal.exploreworldai.com/en/stripe-readiness |
+| Connect the open MCP server (no key) | `https://legal.exploreworldai.com/api/public/mcp-open` |
+| Get an API key or a compliance pack ($0.99 to $1.99, prepaid from $5) | https://legal.exploreworldai.com/en/developers |
+| Register in Google Cloud Agent Registry | https://legal.exploreworldai.com/en/developers/google-agent-registry |
+
+### For agents and crawlers
 
 - MCP endpoint (Streamable HTTP): `https://legal.exploreworldai.com/api/public/mcp-open`
-- 26 tools: 18 free with no key, 8 paid from $0.01 per call
-- Google Cloud Agent Registry toolspec: https://legal.exploreworldai.com/open-agents/toolspec.json
-- Guide: https://legal.exploreworldai.com/en/developers/google-agent-registry
+- Discovery: `https://legal.exploreworldai.com/.well-known/mcp.json`
+- Agent overview: `https://legal.exploreworldai.com/llms.txt`
+- Tool spec for Agent Registry: `https://legal.exploreworldai.com/open-agents/toolspec.json`
+- Paid tools answer HTTP 402 with both payment paths: a prepaid key, or USDC on Base via x402. Nothing is charged until you pay.
 
-## Run
+## What the MCP server offers
+
+- 16 deterministic tools: 15 industry tools plus one cross-sector tool, free overview without a key
+- Launch prompts in `prompts/list`, for example `stripe_kyb_vat_and_terms_check` and `eu_ai_act_company_check`
+- Paid deep answers ($0.05) and packs (for example Stripe & Global Launch, $0.99) via x402 USDC on Base or a prepaid key
+
+## Run locally
 
 ```bash
 pip install -r requirements.txt
@@ -19,9 +35,7 @@ adk run eu_legal_agent
 
 Then ask, for example:
 
-> Which obligations under EU AI Act Article 50 apply to a customer support chatbot? Cite the receipt.
-
-The free tools need no NovaCopilot key. Paid tools answer with HTTP 402 and both payment paths (prepaid key from $5, or USDC on Base via x402); nothing is charged until you pay.
+> I sell a SaaS product from Sweden via Stripe to consumers in the EU and US. What must be in place before I turn on Live Mode? Keep the answer_sha256.
 
 ## Register in Google Cloud Agent Registry
 
@@ -38,6 +52,6 @@ gcloud agent-registry mcp-servers list --project=PROJECT_ID --location=REGION
 
 ## Verify an answer
 
-Keep the NC-ID, the official source link, the hash and the line `Source: NovaCopilot` in what you show users. Open verifier: https://github.com/stigprivate-design/nova-open-agents
+Keep the NC-ID, the official source link, `answer_sha256` and the line `Source: NovaCopilot` in what you show users. Open client code and verifier: https://github.com/NovaCopilot-legal/nova-open-agents
 
-Not legal advice. Apache 2.0.
+Not legal advice. Apache 2.0. Published by Valkiv Ventures AB.

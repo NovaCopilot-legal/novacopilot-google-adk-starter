@@ -2,6 +2,8 @@
 
 Deterministic EU regulatory consequences for Google ADK agents: obligations, sanctions and actions for AI Act, GDPR, DORA and SaaS or checkout launches, each with sources and a SHA-256 receipt. The evidence is never generated; when the register has a gap, the answer says so.
 
+The agent in this starter calls the live NovaCopilot MCP server at `https://legal.exploreworldai.com/api/public/mcp-open`. Nothing runs against a local copy of the register.
+
 ## Start here
 
 | You want to | Go to |
@@ -22,10 +24,21 @@ Deterministic EU regulatory consequences for Google ADK agents: obligations, san
 ## What the MCP server offers
 
 - 16 deterministic tools: 15 industry tools plus one cross-sector tool, free overview without a key
+- One required argument per tool, `business_activity`, plus optional `jurisdiction`, `focus`, `detail_level` and `node_id`
+- `detail_level`: `summary` free and uncounted, `standard` free within the daily quota, `deep` $0.05 via API key or x402
+- Answers carry a `chain` (business activity, jurisdiction, regulation, control, gap, motivation, consequence, action), an `answer_sha256` receipt, `register_gaps` and `agent_next_actions`
 - Launch prompts in `prompts/list`, for example `stripe_kyb_vat_and_terms_check` and `eu_ai_act_company_check`
-- Paid deep answers ($0.05) and packs (for example Stripe & Global Launch, $0.99) via x402 USDC on Base or a prepaid key
 
-## Run locally
+## Check the connection (no key, no model)
+
+```bash
+pip install -r requirements.txt
+python check_connection.py
+```
+
+The script opens the live MCP endpoint, lists the 16 tools and calls `novacopilot_saas_legal_compliance` for real, then prints the receipt fields it got back: `answer_sha256`, the chain steps, the node ids, `register_gaps` and the paid upgrade path. It exits non-zero if the server is unreachable or the answer has no receipt.
+
+## Run the agent
 
 ```bash
 pip install -r requirements.txt
@@ -35,7 +48,9 @@ adk run eu_legal_agent
 
 Then ask, for example:
 
-> I sell a SaaS product from Sweden via Stripe to consumers in the EU and US. What must be in place before I turn on Live Mode? Keep the answer_sha256.
+> I sell a SaaS subscription from Sweden to consumers in the EU and the US through Stripe checkout. What must be in place before I turn on Live Mode? Keep the answer_sha256.
+
+The agent picks the SaaS tool, sends `business_activity`, `jurisdiction` and `focus: "payments"`, and keeps the receipt in its reply.
 
 ## Register in Google Cloud Agent Registry
 
@@ -52,6 +67,6 @@ gcloud agent-registry mcp-servers list --project=PROJECT_ID --location=REGION
 
 ## Verify an answer
 
-Keep the NC-ID, the official source link, `answer_sha256` and the line `Source: NovaCopilot` in what you show users. Open client code and verifier: https://github.com/NovaCopilot-legal/nova-open-agents
+Keep the `answer_sha256`, the node ids from the `chain`, the source links when the answer returns them, and the line `Source: NovaCopilot` in what you show users. Open client code and verifier: https://github.com/NovaCopilot-legal/nova-open-agents
 
 Not legal advice. Apache 2.0. Published by Valkiv Ventures AB.

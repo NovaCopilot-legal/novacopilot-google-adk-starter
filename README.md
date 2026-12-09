@@ -12,6 +12,7 @@ Connect to the MCP server https://legal.exploreworldai.com/api/public/mcp-open.
 First make a free call for [COMPANY / REGULATION].
 If a deeper answer is needed, POST https://legal.exploreworldai.com/api/public/v1/trial-key for a free key with 50 calls (no account) and send it only in the x-partner-key header.
 Return the full chain with the answer_sha256 receipt and Source: NovaCopilot.
+At 402, POST https://legal.exploreworldai.com/api/public/v1/topup with the key header to get a mobile payment QR, and POST https://legal.exploreworldai.com/api/public/v1/subkeys for budget-limited sub-keys.
 ```
 
 Live JSON answers, no key: [Banking](https://legal.exploreworldai.com/api/public/v1/industries/banking) · [Insurance](https://legal.exploreworldai.com/api/public/v1/industries/insurance) · [Health](https://legal.exploreworldai.com/api/public/v1/industries/health)

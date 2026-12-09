@@ -36,7 +36,7 @@ Live JSON answers, no key: [Banking](https://legal.exploreworldai.com/api/public
 
 ## What the MCP server offers
 
-- 16 deterministic tools: 15 industry tools plus one cross-sector tool, free overview without a key
+- 17 deterministic tools: 15 industry tools, 1 cross-sector tool and 1 receipt verification tool, free overview without a key
 - One required argument per tool, `business_activity`, plus optional `jurisdiction`, `focus`, `detail_level` and `node_id`
 - `detail_level`: `summary` free and uncounted, `standard` free within the daily quota, `deep` $0.05 via API key or x402
 - Answers carry a `chain` (business activity, jurisdiction, regulation, control, gap, motivation, consequence, action), an `answer_sha256` receipt, `register_gaps` and `agent_next_actions`
@@ -49,7 +49,7 @@ pip install -r requirements.txt
 python check_connection.py
 ```
 
-The script opens the live MCP endpoint, lists the 16 tools and calls `novacopilot_saas_legal_compliance` for real, then prints the receipt fields it got back: `answer_sha256`, the chain steps, the node ids, `register_gaps` and the paid upgrade path. It exits non-zero if the server is unreachable or the answer has no receipt.
+The script opens the live MCP endpoint, lists the 17 tools and calls `novacopilot_saas_legal_compliance` for real, then prints the receipt fields it got back: `answer_sha256`, the chain steps, the node ids, `register_gaps` and the paid upgrade path. It exits non-zero if the server is unreachable or the answer has no receipt.
 
 ## Run the agent
 

@@ -10,7 +10,7 @@ The agent in this starter calls the live NovaCopilot MCP server at `https://lega
 ```text
 Connect to the MCP server https://legal.exploreworldai.com/api/public/mcp-open.
 First make a free call for [COMPANY / REGULATION].
-If a deeper answer is needed, POST https://legal.exploreworldai.com/api/public/v1/trial-key for a free key with 50 calls (no account) and send it only in the x-partner-key header.
+If a deeper answer is needed, POST https://legal.exploreworldai.com/api/public/v1/trial-key for a free key with 50 calls (no account; optional email in the body, {"email":"you@example.com"}, delivers the key there) and send it only in the x-partner-key header.
 Return the full chain with the answer_sha256 receipt and Source: NovaCopilot.
 At 402, POST https://legal.exploreworldai.com/api/public/v1/topup with the key header to get a mobile payment QR, and POST https://legal.exploreworldai.com/api/public/v1/subkeys for budget-limited sub-keys.
 ```
@@ -37,7 +37,7 @@ Live JSON answers, no key: [Banking](https://legal.exploreworldai.com/api/public
 
 ## What the MCP server offers
 
-- 17 deterministic tools: 15 industry tools, 1 cross-sector tool and 1 receipt verification tool, free overview without a key
+- 19 deterministic tools: 14 industry tools (telecom and energy are now one tool), 1 general legal and compliance tool, 1 cross-sector fallback, 1 free receipt verification tool, plus search and fetch, free overview without a key
 - One required argument per tool, `business_activity`, plus optional `jurisdiction`, `focus`, `detail_level` and `node_id`
 - `detail_level`: `summary` free and uncounted, `standard` free within the daily quota, `deep` $0.05 via API key or x402
 - Answers carry a `chain` (business activity, jurisdiction, regulation, control, gap, motivation, consequence, action), an `answer_sha256` receipt, `register_gaps` and `agent_next_actions`
@@ -50,7 +50,7 @@ pip install -r requirements.txt
 python check_connection.py
 ```
 
-The script opens the live MCP endpoint, lists the 17 tools and calls `novacopilot_saas_legal_compliance` for real, then prints the receipt fields it got back: `answer_sha256`, the chain steps, the node ids, `register_gaps` and the paid upgrade path. It exits non-zero if the server is unreachable or the answer has no receipt.
+The script opens the live MCP endpoint, lists the 19 tools and calls `novacopilot_saas_legal_compliance` for real, then prints the receipt fields it got back: `answer_sha256`, the chain steps, the node ids, `register_gaps` and the paid upgrade path. It exits non-zero if the server is unreachable or the answer has no receipt.
 
 ## Run the agent
 
